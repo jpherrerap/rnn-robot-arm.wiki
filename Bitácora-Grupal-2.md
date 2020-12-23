@@ -10,7 +10,22 @@ Estas dos últimas semanas hemos avanzado cada uno en nuestras respectivas tarea
 (Individual):
 * Programación en python de plataforma de comunicación entre python y arduino para girar los motores mediante inputs en tiempo real
 
-El armado del brazo se logró exitosamente. Hubo algunos problemas con que entraran algunas piezas en los orificios de las piezas, como es común con piezas impresas en 3D.
+###Armado del brazo y circuito eléctrico (Trabajo grupal con ayuda de Gonzalo y Monserrat):
+       * Armado brazo: (4/12) 
+       Una vez que a todos nos llego el envió de Duckietown con las partes del brazo, nos coordinamos para armar el brazo
+       siguiendo la guía de Gonzalo, dejamos como idea hacer un manual de armado para agregarlo al github del brazo
+       ![](https://cdn.discordapp.com/attachments/750404768106676304/784510576297771089/20201204_170437.jpg?height=200)
+       ![](https://cdn.discordapp.com/attachments/750404768106676304/785607494604029992/20201207_174321.jpg?height=200)
+       * Armado circuito :(7-11/12)
+       Cuando ya teníamos más o menos armado el brazo comenzamos con el armado del circuito, en un principio solo con 
+       un motor y un potenciómetro, controlando así el motor a través del arduino por medio del potenciómetro.
+       Una vez que se logro esto, se procede a armar el circuito con los tres motores, utilizando así el código de prueba
+       que nos paso el Gonzalo. Luego de la reunión para hacer esto mi brazo presento problemas que en un principio creía que eran
+       por falta de fuerza en los motores y después de varios días resulto ser que tenía las tuercas muy apretadas, haciendo que el
+       robot se quede estático, una vez que los solté comenzó a funcionar de manera correcta, aunque en el motor 2 presenta un leve fallo
+       quedándose trancado a veces.
+       ![](https://cdn.discordapp.com/attachments/750404768106676304/787041959867973652/20201211_164307.jpg)
+       ![](https://cdn.discordapp.com/attachments/750404768106676304/787040865109409820/20201211_163857.jpg)
 
 Para el circuito de arduino y motores, se hizo sencillo armarlo con los cables y breadboard. Este fue programado en el IDE con ejemplos simples para entender lo básico. Los motores y sus drives, potenciómetros y resto del circuito funcionaron con normalidad.
 
@@ -44,22 +59,6 @@ Bitácora de trabajo personal programación del brazo con cinemática directa.
        P(θ1, θ2, θ3) = [rcos((5/12)θ2) + rsen((5/12)θ3)]x + [r[cos((5/12)θ2) + sen((5/12)θ3)]sen((21/40)θ1)]y + rsen((5/12)θ2) + rsen((5/12)θ3)z
        ![](https://media.discordapp.net/attachments/750404768106676304/789150220306350100/20201203_192046.jpg?width=355&height=473)
 
--Armado del brazo y circuito eléctrico (Trabajo grupal con ayuda de Gonzalo y Monserrat):
-       * Armado brazo: (4/12) 
-       Una vez que a todos nos llego el envió de Duckietown con las partes del brazo, nos coordinamos para armar el brazo
-       siguiendo la guía de Gonzalo, dejamos como idea hacer un manual de armado para agregarlo al github del brazo
-       ![](https://cdn.discordapp.com/attachments/750404768106676304/784510576297771089/20201204_170437.jpg)
-       ![](https://cdn.discordapp.com/attachments/750404768106676304/785607494604029992/20201207_174321.jpg)
-       * Armado circuito :(7-11/12)
-       Cuando ya teníamos más o menos armado el brazo comenzamos con el armado del circuito, en un principio solo con 
-       un motor y un potenciómetro, controlando así el motor a través del arduino por medio del potenciómetro.
-       Una vez que se logro esto, se procede a armar el circuito con los tres motores, utilizando así el código de prueba
-       que nos paso el Gonzalo. Luego de la reunión para hacer esto mi brazo presento problemas que en un principio creía que eran
-       por falta de fuerza en los motores y después de varios días resulto ser que tenía las tuercas muy apretadas, haciendo que el
-       robot se quede estático, una vez que los solté comenzó a funcionar de manera correcta, aunque en el motor 2 presenta un leve fallo
-       quedándose trancado a veces.
-       ![](https://cdn.discordapp.com/attachments/750404768106676304/787041959867973652/20201211_164307.jpg)
-       ![](https://cdn.discordapp.com/attachments/750404768106676304/787040865109409820/20201211_163857.jpg)
 #### Definición de tareas para cada integrante:(9/12)
 En esta reunión seguimos con las dudas de arduino y se define la tarea que seguirá cada integrante en paralelo quedando de la siguiente forma:
 Juan Pablo -> Comunicación serial python<->arduino
