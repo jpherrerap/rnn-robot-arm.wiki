@@ -46,13 +46,12 @@ Ecuación en cada eje:
        Z(θ2, θ3) = rsen((5/12)θ2) + rsen((5/12)θ3)
        Mientras que el eje Y depende del motor de la base (motor 1) y su radio corresponde a la posición en X:
        Y(θ1, θ2, θ3) =  r[cos((5/12)θ2) + sen((5/12)θ3)]sen((21/40)θ1)
-       <img src="https://media.discordapp.net/attachments/750404768106676304/789150220687507466/20201203_192410.jpg" width="300">
-       <img src="https://cdn.discordapp.com/attachments/750404768106676304/784164185248366622/unknown.png" width="300">
+
+<img src="https://cdn.discordapp.com/attachments/750404768106676304/784164185248366622/unknown.png" width="300">
        
 Ecuación final:
        Finalmente se unen las 3 ecuaciones para obtener la posición de la punta del brazo en base a cada angulo de movimiento en los motores
        P(θ1, θ2, θ3) = [rcos((5/12)θ2) + rsen((5/12)θ3)]x + [r[cos((5/12)θ2) + sen((5/12)θ3)]sen((21/40)θ1)]y + rsen((5/12)θ2) + rsen((5/12)θ3)z
-       <img src="https://media.discordapp.net/attachments/750404768106676304/789150220306350100/20201203_192046.jpg?width=355&height=473" width="300">
 
 #### Definición de tareas para cada integrante:(9/12)
 En esta reunión seguimos con las dudas de arduino y se define la tarea que seguirá cada integrante en paralelo quedando de la siguiente forma:
