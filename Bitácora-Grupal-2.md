@@ -10,12 +10,12 @@ Estas dos últimas semanas hemos avanzado cada uno en nuestras respectivas tarea
 (Individual):
 * Programación en python de plataforma de comunicación entre python y arduino para girar los motores mediante inputs en tiempo real
 
-###Armado del brazo y circuito eléctrico (Trabajo grupal con ayuda de Gonzalo y Monserrat):
+### Armado del brazo y circuito eléctrico (Trabajo grupal con ayuda de Gonzalo y Monserrat):
        * Armado brazo: (4/12) 
        Una vez que a todos nos llego el envió de Duckietown con las partes del brazo, nos coordinamos para armar el brazo
        siguiendo la guía de Gonzalo, dejamos como idea hacer un manual de armado para agregarlo al github del brazo
-       ![](https://cdn.discordapp.com/attachments/750404768106676304/784510576297771089/20201204_170437.jpg | width=100)
-       ![](https://cdn.discordapp.com/attachments/750404768106676304/785607494604029992/20201207_174321.jpg | width=100)
+       //![](https://cdn.discordapp.com/attachments/750404768106676304/784510576297771089/20201204_170437.jpg | width=100)
+       //![](https://cdn.discordapp.com/attachments/750404768106676304/785607494604029992/20201207_174321.jpg | width=100)
        * Armado circuito :(7-11/12)
        Cuando ya teníamos más o menos armado el brazo comenzamos con el armado del circuito, en un principio solo con 
        un motor y un potenciómetro, controlando así el motor a través del arduino por medio del potenciómetro.
