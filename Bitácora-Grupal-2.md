@@ -6,12 +6,15 @@ Estas dos últimas semanas hemos avanzado cada uno en nuestras respectivas tarea
 * Armado y entendimiento del circuito eléctrico entre motores y Arduino UNO
 * Manejo básico de Arduino IDE
 * Programación del Arduino UNO para girar motores mediante potenciómetros
-* Tareas individuales
+
+Tareas individuales, las cuales fueron definidas en la reunión del 9/12:
+* Comunicación serial python<->arduino (Juan Pablo)
+* Cinemática arduino (Mattias)
+* Entrenamiento red neuronal (Diego)
 
 ### Armado del brazo y circuito eléctrico (Trabajo grupal con ayuda de Gonzalo y Monserrat):
 #### Armado brazo: (4/12) 
-Una vez que a todos nos llego el envió de Duckietown con las partes del brazo, nos coordinamos para armar el brazo
-       siguiendo la guía de Gonzalo, dejamos como idea hacer un manual de armado para agregarlo al github del brazo
+Una vez que a todos nos llego el envió de Duckietown con las partes del brazo, nos coordinamos para armar el brazo siguiendo la guía de Gonzalo, dejamos como idea hacer un manual de armado para agregarlo al github del brazo
 
 #### Armado circuito :(7-11/12)
 Cuando ya teníamos más o menos armado el brazo comenzamos con el armado del circuito, en un principio solo con 
@@ -21,7 +24,8 @@ Cuando ya teníamos más o menos armado el brazo comenzamos con el armado del ci
        por falta de fuerza en los motores y después de varios días resulto ser que tenía las tuercas muy apretadas, haciendo que el
        robot se quede estático, una vez que los solté comenzó a funcionar de manera correcta, aunque en el motor 2 presenta un leve fallo
        quedándose trancado a veces.
-       <img src="https://cdn.discordapp.com/attachments/750404768106676304/787040865109409820/20201211_163857.jpg" width="300">
+
+<img src="https://cdn.discordapp.com/attachments/750404768106676304/787040865109409820/20201211_163857.jpg" width="300">
 
 Para el circuito de arduino y motores, se hizo sencillo armarlo con los cables y breadboard. Este fue programado en el IDE con ejemplos simples para entender lo básico. Los motores y sus drives, potenciómetros y resto del circuito funcionaron con normalidad.
 
@@ -53,41 +57,45 @@ Ecuación final:
        Finalmente se unen las 3 ecuaciones para obtener la posición de la punta del brazo en base a cada angulo de movimiento en los motores
        P(θ1, θ2, θ3) = [rcos((5/12)θ2) + rsen((5/12)θ3)]x + [r[cos((5/12)θ2) + sen((5/12)θ3)]sen((21/40)θ1)]y + rsen((5/12)θ2) + rsen((5/12)θ3)z
 
-#### Definición de tareas para cada integrante:(9/12)
-En esta reunión seguimos con las dudas de arduino y se define la tarea que seguirá cada integrante en paralelo quedando de la siguiente forma:
-Juan Pablo -> Comunicación serial python<->arduino
-Mattias -> cinemática arduino
-Diego -> entrenamiento red neuronal
 #### Programación en arduino del brazo:(14-18/12)
 Para cumplir con esta tarea primero fue necesario programar los motores para que se movieran en base a los ángulos que sean ingresados en 
 el monitor serial del arduino (La idea es que se ingresen los ángulos reales de movimiento del brazo).
-       * Programas para mover cada motor por separado:
+Programas para mover cada motor por separado:
        El programa para mover los motores según un angulo dado, se baso en un tutorial de youtube del "Profe Garcia"
        [Tutorial]  (https://www.youtube.com/watch?v=qcGI9nyx7Ds)
        A este programa de base fue necesario agregarle la relación de cada motor y cambiar el numero de pasos a 2038 que es lo que corresponde
        a los motores stepper que utilizamos, de esta forma el programa hace que cada paso del motor equivalga a 1°.
        Los programas realizados para cada motor se encuentran en la carpeta de github MOV°
-       * Programa para mover el brazo:
-       Una vez que se logro la comunicación serial para cada motor se procede a unir los códigos en uno para mover todos los motores.
-            * Definición del (0,0,0):(16/12) 
-            Se comienza definiendo una posición inicial para el brazo, ya que, el programa realizado funciona en base a recordar esta posición 
+
+Programa para mover el brazo:
+
+Una vez que se logro la comunicación serial para cada motor se procede a unir los códigos en uno para mover todos los motores.
+
+Definición del (0,0,0):(16/12) 
+
+Se comienza definiendo una posición inicial para el brazo, ya que, el programa realizado funciona en base a recordar esta posición 
             inicial como el angulo 0 de cada motor.
-            ![](https://cdn.discordapp.com/attachments/750404768106676304/788913818197557298/20201216_203920.jpg)
-            - 1° Intento:
+
+<img src="https://cdn.discordapp.com/attachments/750404768106676304/788913818197557298/20201216_203920.jpg" width="300">
+
+1° Intento:
             El primer intento fue solamente copiar y pegar los tres programas en uno, de esta forma solo se movía el motor de la base.
             Teniendo consciente para el próximo intento que es necesario ingresar 3 ángulos al programa, y guardarlos en variables distintas.
-            - 2° Intento:
+
+2° Intento:
             A través de la creación de un array para los ángulos se logro ingresar los 3 ángulos a la vez y guardar cada uno en una variable,
             pero una vez que se ingresaba estos el programa entraba en bucle repitiendo constantemente estas instrucciones, tal que, al ingresar
             una nueva instrucción a través del monitor serial, esta se empleaba pero era inmediatamente reemplazada por la inicial.       
-            - 3° Intento:
+
+3° Intento:
             Lo anterior fue solucionado utilizando un contador, el cual registraba en que angulo iba (1,2 o 3), de esta forma cuando terminaba
             de mover el tercer motor utilizando el 3 ángulo, el arduino comunica a través del monitor serial con el mensaje "Esperando", de esta
             forma se puede ingresar una siguiente instrucción, la cual el brazo sigue de forma correcta. Sin embargo este nuevo código
             posee un inconveniente, originado en el segundo intento, que no había sido detectado hasta este momento, al generar el arreglo, si uno
             de los ángulos es negativo (lo cual el código para cada motor lo toma como tal), este lo toma como positivo, provocando de esta forma
             que los motores no puedan girar hacia posiciones negativas.  
-            - 4° Intento(actual):
+
+4° Intento(actual):
             Actualmente se esta arreglando este ultimo fallo para posteriormente unir este código de movimiento, al código de comunicación serial
             creado por Juan Pablo.
 
